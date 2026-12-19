@@ -63,5 +63,35 @@ Each case study includes exact base and revised SHAs, public source/test links, 
 - [Skyfield](../case-studies/skyfield.md) — binary PCK segment selection and boundary tests.
 - [LambertHub](../case-studies/lamberthub.md) — multi-revolution branch and precision regressions.
 - [batman](../case-studies/batman.md) — uniform-disk geometry and public API tests.
+- [AHRS](../case-studies/ahrs.md) — half-turn attitude conversion and mixed-precision TRIAD.
 
 Use upstream build instructions and the stated reference conditions. Full private research archives are retained separately. The portfolio is a public evidence index, not a replacement for those comprehensive experiment packages.
+
+## 4. Reproduce the AHRS half-turn correction
+
+Run this Bash example from a fresh portfolio checkout with Git, [uv](https://docs.astral.sh/uv/) and Python 3.12. Leave the sibling directories `ahrs-source`, `ahrs-baseline` and `ahrs-revised` free for the checkout and isolated environments. The example generates synthetic observations and requires no sensor logs or kernel files.
+
+```bash
+set -eu
+git clone https://github.com/Mayitzin/ahrs.git ../ahrs-source
+git -C ../ahrs-source fetch origin refs/pull/157/head
+for stage in baseline revised; do
+    ref=f462829fec845d3bd32f296bdae773e2f6acd98a
+    if test "$stage" = revised; then ref=0ae66be1a0631a0d711708903f620e948a28ec14; fi
+    git -C ../ahrs-source checkout --detach "$ref"
+    test "$(git -C ../ahrs-source rev-parse HEAD)" = "$ref"
+    envdir="../ahrs-$stage"
+    uv venv --python 3.12 "$envdir"
+    py="$envdir/bin/python"
+    if test -f "$envdir/Scripts/python.exe"; then py="$envdir/Scripts/python.exe"; fi
+    uv pip install --python "$py" numpy==2.3.5 docutils==0.23.2 pytest==9.2.0 ../ahrs-source
+    "$py" examples/reproduce_ahrs.py --expect "$stage" --csv "../ahrs-$stage.csv"
+    "$py" -m pytest -q ../ahrs-source/tests
+done
+uv pip install --python "$py" matplotlib==3.10.8
+"$py" examples/plot_ahrs.py
+```
+
+These commands ran in Git Bash on Windows with CPython 3.12.16. The baseline reports identity for a 180° yaw, fails all 289 direct half turns on each path and emits a batch division warning. The revision recovers the yaw and passes all 289 without that warning. The mixed-precision TRIAD result changes from 16/1,024 to 1,024/1,024 within 1 µrad. The suites passed 260 and 266 tests respectively, plus two subtests each.
+
+The [example](reproduce_ahrs.py) writes new CSVs beside the checkout. Compare them with the [published measurements](../assets/ahrs-data.md). Small rounding differences can occur across platforms. The [plotter](plot_ahrs.py) reads the checked-in CSVs and regenerates `assets/ahrs-triad.png`. To plot a fresh run, use the new CSVs in a separate copy of the portfolio. The broader high-precision and CSPICE checks are documented in [PR #157](https://github.com/Mayitzin/ahrs/pull/157).

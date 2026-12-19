@@ -16,8 +16,9 @@ My independent research portfolio focuses on reliable engineering software: iden
 | **Skyfield** | Date coverage and boundary handling in lunar reference frames | 81,793 → **401,793** of 401,793 daily dates per frame | [Case study](case-studies/skyfield.md) · [PR #1167](https://github.com/skyfielders/python-skyfield/pull/1167) |
 | **LambertHub** | Multi-revolution spacecraft transfer branch selection | 316 → **864** of 864 feasible requests | [Case study](case-studies/lamberthub.md) · [PR #216](https://github.com/jorgepiloto/lamberthub/pull/216) |
 | **batman** | Radius rounding and disk containment in transit/eclipse modeling | Primary 0.75000000 → **0.74909919**; secondary NaN → **1.07500000** | [Case study](case-studies/batman.md) · [PR #90](https://github.com/lkreidberg/batman/pull/90) |
+| **AHRS** | Recovering 180° turns in TRIAD attitude estimation | 16 → **1,024** of 1,024 synthetic mixed-precision cases within 1 µrad | [Case study](case-studies/ahrs.md) · [PR #157](https://github.com/Mayitzin/ahrs/pull/157) |
 
-All four pull requests are open and unmerged as of December 18, 2026 (Hawaiʻi time). The metrics are targeted local verification results, not operational failure rates or independent maintainer endorsements. See the live upstream PRs and [contribution record](CONTRIBUTIONS.md) for status, tested revisions and limitations.
+All five pull requests are open and unmerged as of December 18, 2026 (Hawaiʻi time). The metrics are targeted local verification results, not operational failure rates or independent maintainer endorsements. See the live upstream PRs and [contribution record](CONTRIBUTIONS.md) for status, tested revisions and limitations.
 
 ## Featured engineering result: multi-revolution orbital transfers
 
@@ -35,6 +36,7 @@ The proposed LambertHub fix correctly brackets both transfer solutions relative 
 | Reference frames and time systems | JPL orientation kernels; date-aware segment priority; 320,000 additional daily dates per lunar frame matching CSPICE. [Skyfield](case-studies/skyfield.md) |
 | Numerical optimization and root finding | Minimum-time branch isolation; conditioning and compensated arithmetic; independent DOP853 trajectory integration. [LambertHub](case-studies/lamberthub.md) |
 | Scientific modeling and floating-point geometry | Stable circle-overlap and visible-crescent calculations; public API reproduction and high-precision numerical integration. [batman](case-studies/batman.md) |
+| Attitude determination and sensor fusion | Traced a two-vector attitude error to quaternion conversion. Checked TRIAD against known rotation axes and the converter against CSPICE. [AHRS](case-studies/ahrs.md) |
 | Software assurance | Python, Rust, C, numerical regression testing, pinned revisions, boundary and failure-mode analysis, cross-platform checks and performance benchmarking. [Verification record](CONTRIBUTIONS.md) |
 
 ## Reproducibility and engineering process
@@ -45,7 +47,7 @@ The proposed LambertHub fix correctly brackets both transfer solutions relative 
 - Compare with independent references and test controls, boundaries and regressions.
 - Make the changes available for maintainer review, with measured results and explicit limitations.
 
-Explore the [reproduction guide](examples/README.md), [source data for the charts](assets/), and case studies for the actual code, test evidence and reference methods. The batman example can be executed against both tested revisions without downloading observational data.
+Explore the [reproduction guide](examples/README.md), [source data for the charts](assets/), and case studies for the actual code, test evidence and reference methods. The batman and AHRS examples run against both tested revisions using synthetic inputs.
 
 ## Attribution and scope
 
