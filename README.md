@@ -10,13 +10,13 @@ My independent research portfolio focuses on reliable engineering software: iden
 
 ## Selected contributions
 
-| Project | Engineering problem | Targeted baseline → revised result | Code and evidence |
+| Project | What was broken | What improved (local tests) | Code and evidence |
 |---|---|---|---|
-| **Asteroid Institute / ADAM Core** | Near-parabolic orbital state conversion | 1,589 → **4,545** of 4,545 cases | [Case study](case-studies/adam-core.md) · [PR #248](https://github.com/B612-Asteroid-Institute/adam_core/pull/248) |
-| **Skyfield** | Date coverage and boundary handling in lunar reference frames | 81,793 → **401,793** of 401,793 daily dates per frame | [Case study](case-studies/skyfield.md) · [PR #1167](https://github.com/skyfielders/python-skyfield/pull/1167) |
-| **LambertHub** | Multi-revolution spacecraft transfer branch selection | 316 → **864** of 864 feasible requests | [Case study](case-studies/lamberthub.md) · [PR #216](https://github.com/jorgepiloto/lamberthub/pull/216) |
-| **batman** | Radius rounding and disk containment in transit/eclipse modeling | Primary 0.75000000 → **0.74909919**; secondary NaN → **1.07500000** | [Case study](case-studies/batman.md) · [PR #90](https://github.com/lkreidberg/batman/pull/90) |
-| **AHRS** | Recovering 180° turns in TRIAD attitude estimation | 16 → **1,024** of 1,024 synthetic mixed-precision cases within 1 µrad | [Case study](case-studies/ahrs.md) · [PR #157](https://github.com/Mayitzin/ahrs/pull/157) |
+| **Asteroid Institute / ADAM Core** | Orbit calculations for asteroids and comets could fail when an object's path was close to the boundary between a returning orbit and an escape trajectory. | Passed **4,545 of 4,545** challenging orbit calculations, up from 1,589. | [Case study](case-studies/adam-core.md) · [PR #248](https://github.com/B612-Asteroid-Institute/adam_core/pull/248) |
+| **Skyfield** | Software could not calculate the Moon's orientation for many dates even though the necessary data was available. | Matched reference calculations on **401,793 of 401,793** tested dates for each of two lunar coordinate systems, up from 81,793. | [Case study](case-studies/skyfield.md) · [PR #1167](https://github.com/skyfielders/python-skyfield/pull/1167) |
+| **LambertHub** | One trajectory-planning algorithm could miss valid spacecraft routes that circle a celestial body before reaching a target. | Found accurate solutions for **864 of 864** feasible test requests, up from 316. | [Case study](case-studies/lamberthub.md) · [PR #216](https://github.com/jorgepiloto/lamberthub/pull/216) |
+| **batman** | Software that models changes in observed brightness when a planet passes in front of or behind its star could produce inaccurate or invalid results. | Corrected a brightness error of **0.090081 percentage points** of normalized brightness in a transit test and restored a valid, expected brightness in a previously failing eclipse test. | [Case study](case-studies/batman.md) · [PR #90](https://github.com/lkreidberg/batman/pull/90) |
+| **AHRS** | A vehicle's orientation calculation could report no rotation after the vehicle had actually turned 180°. | Passed **1,024 of 1,024** simulated half-turn tests within one microradian (about 0.000057°), up from 16. | [Case study](case-studies/ahrs.md) · [PR #157](https://github.com/Mayitzin/ahrs/pull/157) |
 
 All five pull requests are open and unmerged as of December 18, 2026 (Hawaiʻi time). The metrics are targeted local verification results, not operational failure rates or independent maintainer endorsements. See the live upstream PRs and [contribution record](CONTRIBUTIONS.md) for status, tested revisions and limitations.
 
