@@ -11,6 +11,7 @@ Verified from GitHub on December 18, 2026 (Hawaiʻi time).
 | ADAM Core | [#248](https://github.com/B612-Asteroid-Institute/adam_core/pull/248) | `0429d5a36ae3266a5190e3689169f633115007a6` | Open · submitted |
 | Skyfield | [#1167](https://github.com/skyfielders/python-skyfield/pull/1167) | `421726e67b21254791957c9c5c1fa887150a4e4d` | Open · submitted |
 | LambertHub | [#216](https://github.com/jorgepiloto/lamberthub/pull/216) | `7c9db975b0654561b63376d95a949eb8a1b1907d` | Open · submitted |
+| batman | [#90](https://github.com/lkreidberg/batman/pull/90) | `ab4e1002bea239f921ce39f712bf46887445c381` | Open · submitted |
 
 The pull request pages provide current status, review history and any confirmed merge. The reported results apply to the recorded tested revisions. For Skyfield and LambertHub the new hosted Actions runs required action and had no executed jobs at the earlier verification check. Local tests are distinguished from hosted CI.
 

@@ -13,8 +13,9 @@ This portfolio documents an ongoing effort to improve the correctness and robust
 | **Asteroid Institute / ADAM Core** | Stabilize cometary coordinate transforms at and near eccentricity 1 | 1,589 → **4,545** of 4,545 cases | [Case study](case-studies/adam-core.md) · [PR #248](https://github.com/B612-Asteroid-Institute/adam_core/pull/248) |
 | **Skyfield** | Restore coverage and correct boundary handling for JPL lunar orientation data | 81,793 → **401,793** of 401,793 daily dates per frame | [Case study](case-studies/skyfield.md) · [PR #1167](https://github.com/skyfielders/python-skyfield/pull/1167) |
 | **LambertHub** | Correct multi-revolution Der 2011 Lambert branch selection and convergence | 316 → **864** of 864 feasible requests | [Case study](case-studies/lamberthub.md) · [PR #216](https://github.com/jorgepiloto/lamberthub/pull/216) |
+| **batman** | Correct radius rounding and containment in uniform-disk light curves | Primary 0.75000000 → **0.74909919**. Secondary NaN → **1.07500000** | [Case study](case-studies/batman.md) · [PR #90](https://github.com/lkreidberg/batman/pull/90) |
 
-The metrics represent targeted verification studies, not population-wide failure rates. All three pull requests are open and unmerged as of December 18, 2026 (Hawaiʻi time). The linked upstream PRs are the authoritative source of current status. Local verification results are reported by the contributor; external review and downstream adoption remain outstanding.
+The metrics represent targeted verification studies, not population-wide failure rates. All four pull requests are open and unmerged as of December 18, 2026 (Hawaiʻi time). The linked upstream PRs are the authoritative source of current status. Local verification results are reported by the contributor; external review and downstream adoption remain outstanding.
 
 ## Engineering highlights
 
@@ -55,6 +56,18 @@ The Der 2011 solver could miss a valid branch or converge to the wrong trajector
 
 [Read the case study](case-studies/lamberthub.md)
 
+### 4. Exoplanet transit and eclipse modeling
+
+The uniform-disk kernels rounded radius ratios near 0.5 to exactly 0.5. The secondary kernel could also return NaN when the stellar disk lay inside a larger planet's projected disk. The patch uses the supplied radius and shares a visibility calculation between the two kernels.
+
+- 31,628 sampled cases across radius ratios 0.001–6 with a maximum absolute normalized flux error of 9.55 × 10⁻¹⁵.
+- 51 regression and existing tests passed on the local Python 3.10–3.13 matrix.
+- 1.38× maximum runtime relative to upstream across 34 native Windows ARM64 workloads.
+
+**Transferable capability** — stable evaluation of geometric overlap and quantitative verification of scientific software.
+
+[Read the case study](case-studies/batman.md)
+
 ## Engineering process
 
 1. Identify a documented upstream problem and investigate competing methods and current development.
@@ -67,6 +80,6 @@ The Der 2011 solver could miss a valid branch or converge to the wrong trajector
 
 This repository is an index and case-study collection. The code is hosted in the upstream pull requests and public contribution branches. The original projects retain their own licenses. There is no claim of affiliation with any aerospace organization or of use in a deployed flight system.
 
-ChatGPT and OpenAI Codex assist with research, implementation, verification and technical writing under the contributor's direction. The public PRs document that assistance. The work is evaluated by its reproducible evidence and transparent review status.
+ChatGPT and OpenAI Codex assist with research, implementation, verification and technical writing under the contributor's direction. The case studies document that assistance. The work is evaluated by its reproducible evidence and transparent review status.
 
 [Contribution index and update instructions](CONTRIBUTIONS.md)
