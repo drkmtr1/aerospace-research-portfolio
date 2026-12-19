@@ -25,7 +25,7 @@ The pull request pages provide current status, review history and any confirmed 
 
 ## Maintaining this portfolio
 
-When adding to the README's Selected contributions table, explain what the software does and what went wrong in ordinary language, then show what improved using a concrete, evidence-supported before/after result with understandable units and denominators. Write for a recruiter without specialist aerospace knowledge; keep derivations, technical terminology, precise thresholds and limitations in the linked case study. Clearly identify local tests and avoid claiming operational impact or maintainer acceptance without evidence.
+For the README's Selected contributions table, explain what the software does and what went wrong in ordinary language, then describe the practical capability restored or enabled by the proposed fix, how the fix achieves it, and why it matters. Write for a recruiter without specialist aerospace knowledge. Do not substitute counts, percentages or benchmark scores for an explanation of what was solved. Preserve exact before-and-after metrics, test criteria, units, denominators, technical details and limitations in the linked case study and quantitative evidence artifacts. Clearly distinguish proposed changes, local verification and actual upstream acceptance; never claim operational impact without evidence.
 
 For each new contribution, record:
 
