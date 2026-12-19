@@ -22,6 +22,10 @@ JPL's `moon_pa_de440_200625.bpc` contains two orientation segments for frame 310
 
 ## Reported validation
 
+![Skyfield passes 81,793 of 401,793 daily dates per frame at baseline and all 401,793 after revision](../assets/skyfield-verification.png)
+
+*Reported targeted comparison from the upstream PR; plotting data and code are available in the [reproduction guide](../examples/README.md).*
+
 | Check | Result |
 |---|---|
 | Daily comparison per frame (double-precision Julian dates) | 81,793/401,793 baseline → 401,793/401,793 |

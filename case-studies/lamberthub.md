@@ -24,6 +24,10 @@ The public function signature remains unchanged.
 
 ## Reported validation
 
+![LambertHub baseline passes 316 of 864 feasible requests and revised solver passes all 864](../assets/lamberthub-verification.png)
+
+*Reported targeted comparison from the upstream PR; plotting data and code are available in the [reproduction guide](../examples/README.md).*
+
 | Check | Result |
 |---|---|
 | 60-digit independent conic endpoint-velocity reference | 316/864 baseline → 864/864 at 10⁻⁸ km/s tight threshold |

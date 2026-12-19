@@ -22,6 +22,10 @@ The parabolic eccentricity threshold is physically important. For nondegenerate 
 
 ## Reported validation
 
+![ADAM Core passes 1,589 of 4,545 cases at baseline and 4,545 after revision](../assets/adam-core-verification.png)
+
+*Reported targeted comparison from the upstream PR; plotting data and code are available in the [reproduction guide](../examples/README.md).*
+
 | Check | Result |
 |---|---|
 | Independent 70-digit conic reference, cross-checked with CSPICE CONICS | 1,589/4,545 baseline → 4,545/4,545 revision |

@@ -17,6 +17,10 @@ The shared helper uses the supplied radius, classifies containment before partia
 
 ## Reported validation
 
+![At central transit, the baseline flux is flat near radius ratio 0.5, while the revised model follows the analytic curve](../assets/batman-radius-sweep.png)
+
+*Measured through the public API at both pinned revisions in a separate 601-point conjunction sweep. The baseline collapses 399 radius values to one flux value; the revision resolves all 399. [Run the example](../examples/README.md).*
+
 | Check | Result |
 |---|---|
 | Central primary at radius ratio 0.5009 | 0.75000000 → 0.74909919 |
@@ -27,6 +31,8 @@ The shared helper uses the supplied radius, classifies containment before partia
 | Native Windows ARM64 timings | 1.38× peak median runtime across 34 workloads. At radius ratio 0.5009, cached 120-second exposure calls took 0.86× upstream for primary and 1.04× for secondary. |
 
 The main sample covers contiguous binary64 inputs, nonnegative separations and planet/star flux ratios of 0.001 and 0.1. The separate small-radius sample probes numerical limits. Linux correctness checks used Debian under QEMU. The timing comparisons reuse orbital coordinates and apply to the tested Windows ARM64 host. GitHub Actions reported that the run required action at submission. Native Linux performance, macOS and accelerators were outside the test scope. The experiments use synthetic geometry and model inputs. [Current hosted checks](https://github.com/lkreidberg/batman/pull/90/checks).
+
+A fresh Linux Python 3.12 build of the submitted revision passed all 51 tests during portfolio preparation. The small standalone reproduction also passed its baseline and revised assertions. This is not a repeat of the entire original multi-platform or high-precision validation campaign.
 
 ## Engineering relevance
 
