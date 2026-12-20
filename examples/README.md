@@ -132,3 +132,37 @@ foreach ($study in 'axis','interval') {
 ```
 
 An expected matrix dimension exception on the baseline is checked separately for count and mean. The weight sweep compares 60 scalar outputs, and the interval script compares 72. A successful baseline run means the expected defects were reproduced. The [plotter](plot_spacepy.py) counts agreement with the numerical references and verifies all revised values before rendering. See the [axis record](../assets/spacepy-axis-data.md) and [interval record](../assets/spacepy-interval-data.md) for denominators, clipping and uncertainty assumptions.
+
+
+## Reproduce the LASP Space Packet Parser evidence
+
+The [public PR #305](https://github.com/lasp/space_packet_parser/pull/305) reports a comparison against the same binary inputs on two pinned revisions. The regression file is new in the proposal. Run it on both revisions from separate checkouts and environments; copy only the new test file onto the baseline for an equivalent comparison. The following Linux/macOS shell instructions are proposed replay commands based on the public test file and project metadata; they have not been executed for this portfolio entry. Use Python 3.12 and compatible dependencies.
+
+```bash
+git clone https://github.com/lasp/space_packet_parser.git lasp-source
+git -C lasp-source fetch origin refs/pull/305/head
+git -C lasp-source worktree add --detach ../lasp-baseline b14d4e23c70dd678170074c486eb5b9dea0b8cfc
+git -C lasp-source worktree add --detach ../lasp-revised 087170666255385c68db9c056697852e8f752b35
+for stage in baseline revised; do
+  (
+    cd "lasp-$stage"
+    python3.12 -m venv .venv
+    .venv/bin/python -m pip install '.[test]'
+    if [ "$stage" = baseline ]; then
+      cp ../lasp-revised/tests/unit/test_generators/test_binary_sources.py tests/unit/test_generators/
+    fi
+    .venv/bin/python -m pytest tests/unit/test_generators/test_binary_sources.py
+  )
+done
+```
+
+Run the original full suite before adding the new test file to the baseline. The PR reports 2 of 23 new regressions passing on the baseline and all 23 on the revision on each of five Ubuntu Python interpreters. See the [case study](../case-studies/lasp-space-packet-parser.md) for the full reported verification scope. This replay exercises the published focused tests, not the separate private benchmark and synthetic dataset campaigns.
+
+Regenerate the portfolio figure from the publicly reported counts:
+
+```bash
+python -m pip install matplotlib
+python examples/plot_lasp.py
+```
+
+The plotter reads [the data CSV](../assets/lasp-packet-counts.csv). No raw private logs, datasets, or reports are included.
