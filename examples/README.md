@@ -95,3 +95,40 @@ uv pip install --python "$py" matplotlib==3.10.8
 These commands ran in Git Bash on Windows with CPython 3.12.16. The baseline reports identity for a 180° yaw, fails all 289 direct half turns on each path and emits a batch division warning. The revision recovers the yaw and passes all 289 without that warning. The mixed-precision TRIAD result changes from 16/1,024 to 1,024/1,024 within 1 µrad. The suites passed 260 and 266 tests respectively, plus two subtests each.
 
 The [example](reproduce_ahrs.py) writes new CSVs beside the checkout. Compare them with the [published measurements](../assets/ahrs-data.md). Small rounding differences can occur across platforms. The [plotter](plot_ahrs.py) reads the checked-in CSVs and regenerates `assets/ahrs-triad.png`. To plot a fresh run, use the new CSVs in a separate copy of the portfolio. The broader high-precision and CSPICE checks are documented in [PR #157](https://github.com/Mayitzin/ahrs/pull/157).
+
+## Reproduce the SpacePy examples
+
+Run from this portfolio's root in PowerShell 7 with Git and Python 3.12. The examples verify the imported revision and use synthetic inputs. The baseline reproduces the defects and the pull request heads exercise the two proposed changes. NumPy 2.3.5 and Matplotlib 3.10.8 were used for the saved results. Rendering can vary with platform and fonts.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
+$work = Join-Path ([System.IO.Path]::GetTempPath()) ("spacepy-replay-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $work | Out-Null
+py -3.12 -m venv "$work/env"
+$py = "$work/env/Scripts/python.exe"
+& $py -m pip install numpy==2.3.5 matplotlib==3.10.8
+$env:SPACEPY = "$work/settings"
+$env:MPLCONFIGDIR = "$work/mpl"
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:PYTHONNOUSERSITE = '1'
+git -c core.autocrlf=false clone --no-checkout https://github.com/spacepy/spacepy.git "$work/source"
+git -C "$work/source" config core.autocrlf false
+git -C "$work/source" fetch origin refs/pull/871/head refs/pull/872/head
+$base = 'fe61c254b6329fcb8e84d83804c7d82bcc22820d'
+$tested = @{
+    axis = '444b1384f6595b700354d5811fa5d0bcc2474b61'
+    interval = 'b8fb0e92bdc348699aeba58ecbfd43c9ba129e44'
+}
+$env:PYTHONPATH = "$work/source"
+foreach ($study in 'axis','interval') {
+    foreach ($state in 'base','revised') {
+        $commit = if ($state -eq 'base') { $base } else { $tested[$study] }
+        git -C "$work/source" checkout --detach $commit
+        & $py -B "examples/reproduce_spacepy_$study.py" $commit "$work/spacepy-$study-$state.csv"
+    }
+    & $py -B examples/plot_spacepy.py $study $work "$work/spacepy-$study.png"
+}
+```
+
+An expected matrix dimension exception on the baseline is checked separately for count and mean. The weight sweep compares 60 scalar outputs, and the interval script compares 72. A successful baseline run means the expected defects were reproduced. The [plotter](plot_spacepy.py) counts agreement with the numerical references and verifies all revised values before rendering. See the [axis record](../assets/spacepy-axis-data.md) and [interval record](../assets/spacepy-interval-data.md) for denominators, clipping and uncertainty assumptions.
