@@ -15,7 +15,7 @@ Original status snapshot verified from GitHub on December 18, 2026 (Hawaiʻi tim
 | AHRS | [#157](https://github.com/Mayitzin/ahrs/pull/157) | `0ae66be1a0631a0d711708903f620e948a28ec14` | Open · submitted |
 | SpacePy · Sample alignment | [#871](https://github.com/spacepy/spacepy/pull/871) | `444b1384f6595b700354d5811fa5d0bcc2474b61` | Open · submitted December 19, 2026 HST |
 | SpacePy · Interval overlap | [#872](https://github.com/spacepy/spacepy/pull/872) | `b8fb0e92bdc348699aeba58ecbfd43c9ba129e44` | Open · submitted December 19, 2026 HST |
-| LASP Space Packet Parser | [#305](https://github.com/lasp/space_packet_parser/pull/305) | `087170666255385c68db9c056697852e8f752b35` | Open · submitted and checked December 20, 2026 HST |
+| LASP Space Packet Parser | [#305](https://github.com/lasp/space_packet_parser/pull/305) | `e2683c173e1c2509a087bc8941ee11838959e81f` | Open · revised after Copilot review; thread unresolved; checked December 20, 2026 HST |
 
 The pull request pages provide current status, review history and any confirmed merge. The reported results apply to the recorded tested revisions. For Skyfield and LambertHub the new hosted Actions runs required action and had no executed jobs at the earlier verification check. The batman hosted run also required action at submission. Local tests are distinguished from hosted CI. No maintainer acceptance or merge is claimed.
 
@@ -26,7 +26,7 @@ The pull request pages provide current status, review history and any confirmed 
 - [Chart data](assets/) includes the reported ADAM Core, Skyfield and LambertHub counts and measured batman and AHRS CSVs. The first three validation campaigns were not repeated for this update.
 - The [original figures](examples/plot_results.py) and [AHRS chart](examples/plot_ahrs.py) each use the published CSVs.
 - [AHRS half-turn verification](case-studies/ahrs.md) · [Paired TRIAD measurements](assets/ahrs-data.md) · [Public example](examples/reproduce_ahrs.py). The verified [public head](https://github.com/drkmtr1/ahrs/commit/0ae66be1a0631a0d711708903f620e948a28ec14) matched the local test commit. On December 18, 2026 HST, [GitHub Actions](https://github.com/Mayitzin/ahrs/actions/runs/50457521583) reported `action_required` with zero jobs run. No review had been submitted.
-- [LASP telemetry ingestion](case-studies/lasp-space-packet-parser.md) · [Reported packet counts](assets/lasp-packet-counts.csv) · [Chart reproduction](examples/README.md#reproduce-the-lasp-space-packet-parser-evidence). The public PR reports Windows and private Ubuntu workflow results; the underlying private report and logs are not published here.
+- [LASP telemetry ingestion](case-studies/lasp-space-packet-parser.md) · [Reported packet counts](assets/lasp-packet-counts.csv) · [Chart reproduction](examples/README.md#reproduce-the-lasp-space-packet-parser-evidence). The original public results apply to `087170666255385c68db9c056697852e8f752b35`. The [review follow-up](https://github.com/lasp/space_packet_parser/pull/305#discussion_r4993071568) reports 520 passing tests per supported Python version at `e2683c173e1c2509a087bc8941ee11838959e81f`, matched benchmark misses and a passing repeat; see the [dated case study update](case-studies/lasp-space-packet-parser.md#december-20-review-follow-up). Upstream pre-commit and documentation statuses were successful at the latest check. Private reports and raw logs are not published here.
 
 ## Maintaining this portfolio
 

@@ -166,3 +166,19 @@ python examples/plot_lasp.py
 ```
 
 The plotter reads [the data CSV](../assets/lasp-packet-counts.csv). No raw private logs, datasets, or reports are included.
+
+### Replay the December 20 review correction
+
+The historical commands above remain pinned to the initial submission, so the original evidence is reproducible. To exercise the latest review correction, from the same directory after fetching PR #305, create a new worktree and environment:
+
+```bash
+git -C lasp-source fetch origin refs/pull/305/head
+git -C lasp-source worktree add --detach ../lasp-review-revised e2683c173e1c2509a087bc8941ee11838959e81f
+cd lasp-review-revised
+python3.12 -m venv .venv
+.venv/bin/python -m pip install '.[test]'
+.venv/bin/python -m pytest tests/unit/test_generators/test_binary_sources.py
+.venv/bin/python -m pytest
+```
+
+These are proposed replay commands, not newly executed validation. The [public review reply](https://github.com/lasp/space_packet_parser/pull/305#discussion_r4993071568) reports 520 tests passed per interpreter on native Ubuntu for Python 3.10–3.14, with direct and wrapped gzip checks passing. It also reports initial benchmark results of 88/90 on both revisions and a successful fresh-VM repeat of all 36 limits. The earlier chart remains tied to the initial submitted revision; the follow-up's raw private artifacts are not included.
