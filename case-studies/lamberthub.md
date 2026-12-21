@@ -7,7 +7,8 @@
 | Revision | Commit |
 |---|---|
 | Upstream baseline | [`78790bb`](https://github.com/jorgepiloto/lamberthub/commit/78790bb4c5623c47097e639dd4c15bdc6e2d9744) |
-| Tested contribution | [`7c9db97`](https://github.com/drkmtr1/lamberthub/commit/7c9db975b0654561b63376d95a949eb8a1b1907d) |
+| Reported numerical validation | [`7c9db97`](https://github.com/drkmtr1/lamberthub/commit/7c9db975b0654561b63376d95a949eb8a1b1907d) |
+| Current head · documentation only | [`b9816ca`](https://github.com/drkmtr1/lamberthub/commit/b9816cad835df07d35af362a79ed8a50a1fd4313) |
 
 ## Documented problem
 
@@ -44,7 +45,9 @@ The five-revolution test 0.355 ns above its minimum includes independent endpoin
 
 ## Upstream CI update (December 20, 2026 HST)
 
-The PR remains open and unmerged at the same tested head `7c9db975b0654561b63376d95a949eb8a1b1907d`. [GitHub Actions run 50418334378](https://github.com/jorgepiloto/lamberthub/actions/runs/50418334378) checked the synthetic PR merge ref of that head with baseline `78790bb4c5623c47097e639dd4c15bdc6e2d9744`; this is not a confirmed upstream merge. The [code-style job](https://github.com/jorgepiloto/lamberthub/actions/runs/50418334378/job/156265467006) failed `interrogate`: 255 of 256 documented items (99.6%, below the required 100%), with one missing in `der.py`. Inspection of the public [tested source](https://github.com/drkmtr1/lamberthub/blob/7c9db975b0654561b63376d95a949eb8a1b1907d/src/lamberthub/universal_solvers/der.py#L239-L250) identifies the nested `scaled_time` helper as lacking a docstring. Ruff checking and formatting, type checking, documentation style and build, changelog and Actions-security jobs passed; hosted numerical tests, benchmarks and the library build were skipped. No numerical failure was reported by this workflow, but it did not validate numerical correctness. The local results above have not been rerun for this status check. No upstream change has been made.
+The [original run](https://github.com/jorgepiloto/lamberthub/actions/runs/50418334378) checked `7c9db975b0654561b63376d95a949eb8a1b1907d` against the pinned baseline. The [style check](https://github.com/jorgepiloto/lamberthub/actions/runs/50418334378/job/156265467006) found 255 of 256 items documented (99.6% against a 100% requirement). The nested [`scaled_time` helper](https://github.com/drkmtr1/lamberthub/blob/7c9db975b0654561b63376d95a949eb8a1b1907d/src/lamberthub/universal_solvers/der.py#L239-L250) lacked a docstring. Ruff, type checking, documentation style and build, changelog and Actions security checks passed. GitHub skipped the numerical tests, benchmarks and library build.
+
+The [follow-up commit](https://github.com/drkmtr1/lamberthub/commit/b9816cad835df07d35af362a79ed8a50a1fd4313) adds only that docstring. The [new GitHub Actions run](https://github.com/jorgepiloto/lamberthub/actions/runs/50729537181) for `b9816cad835df07d35af362a79ed8a50a1fd4313` reported `action_required` with zero jobs executed. The PR was open and unmerged at this check. The reference comparisons above still describe `7c9db97`.
 
 ## Engineering relevance and limitations
 
