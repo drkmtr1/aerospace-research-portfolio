@@ -23,6 +23,8 @@ My independent research portfolio focuses on reliable engineering software: iden
 
 **LASP review update (December 20, 2026 HST):** An automated review found that compressed telemetry arriving through an intermediary reader could fail when the software tried to rewind a stream that can only move forward. The follow-up detects these streams before trying to rewind them, preserving readings in the affected case. [Revision and verification results](case-studies/lasp-space-packet-parser.md#december-20-review-follow-up).
 
+**LambertHub CI update (December 20, 2026 HST):** The upstream code-style check failed because one function lacks a required documentation string; the hosted numerical tests were skipped. The [case study](case-studies/lamberthub.md#upstream-ci-update-december-20-2026-hst) records the result separately from the previously reported local validation.
+
 The listed pull requests were open and unmerged at their recorded verification dates. The proposed fixes have documented validation; the linked case studies contain the exact before-and-after results, test criteria and limitations. These results do not establish operational improvements or independent maintainer endorsements. See the live upstream PRs and [contribution record](CONTRIBUTIONS.md) for status, tested revisions and limitations.
 
 ## Featured engineering result: multi-revolution orbital transfers

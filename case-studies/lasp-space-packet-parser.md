@@ -68,7 +68,7 @@ The reader expects blocking byte reads and accurate seek metadata. The latest co
 
 Compare the pinned base, initial submission and latest head using the public regression file and [reproduction guide](../examples/README.md#reproduce-the-lasp-space-packet-parser-evidence). The [chart data](../assets/lasp-packet-counts.csv) and [plotter](../examples/plot_lasp.py) reproduce the reported packet counts without rerunning experiments.
 
-GitHub verified the PR was open and unmerged on December 20, 2026 HST, targeting main with head `e2683c173e1c2509a087bc8941ee11838959e81f`. Both upstream pre-commit and Read the Docs statuses were successful at this check. The Copilot discussion remains unresolved even though a correction and public response have been posted. No human maintainer acceptance, merge, release, or deployment is claimed. See [upstream checks and discussion](https://github.com/lasp/space_packet_parser/pull/305).
+GitHub verified the PR was open and unmerged on December 20, 2026 HST, targeting main with head `e2683c173e1c2509a087bc8941ee11838959e81f`. Both upstream pre-commit and Read the Docs statuses were successful at this check. The separate [GitHub Actions CI run](https://github.com/lasp/space_packet_parser/actions/runs/50628528724) reported `action_required` with zero jobs on December 20, 2026 HST; no hosted numerical or functional suite pass is claimed. The Copilot discussion remains unresolved even though a correction and public response have been posted. No human maintainer acceptance, merge, release, or deployment is claimed. See [upstream checks and discussion](https://github.com/lasp/space_packet_parser/pull/305).
 
 ## Attribution
 
