@@ -1,12 +1,26 @@
-# William Shin Groah | Aerospace Software & Research
+# William Shin Groah | Avionics Troubleshooting & Test
 
-**Numerical methods · Astrodynamics · Scientific computing · Verification & validation**
+**Aircraft avionics · Bench test and repair · Flight-line maintenance · Software verification**
 
-I'm a U.S. Air Force Master Sergeant with over 21 years of military service, including avionics, missile and space systems, technical troubleshooting and maintenance leadership. I hold a B.S. in Computer Science (Cybersecurity), earned in 2025 with a 3.99 GPA.
+I'm a U.S. Air Force Master Sergeant with over 21 years of military service. My background is in troubleshooting aircraft avionics, managing and performing component repair through the Air Force Repair Enhancement Program, and leading maintenance teams. I hold a B.S. in Computer Science (Cybersecurity), earned in 2025 with a 3.99 GPA.
 
-My independent research portfolio focuses on reliable engineering software: identifying real numerical defects, working from mathematical references, validating corrections against challenging cases, and contributing reproducible fixes to established open-source projects.
+## Hands-on experience
+
+- **Bench test and repair:** Managed and performed work in an Air Force component repair program. My experience includes isolating faults, performing repairs, and checking whether a component worked as expected after repair.
+- **Flight-line troubleshooting and coordination:** Worked as a U-2 avionics expediter and later led an F-22 specialist flight. These roles paired technical troubleshooting with coordinating maintenance and communicating what still needed to be checked.
+- **Software verification:** I use the same approach in my independent software work: reproduce the fault, isolate the cause, then test both the repair and the cases that already worked.
 
 [GitHub profile](https://github.com/drkmtr1) · [Contribution record](CONTRIBUTIONS.md) · [Reproduce the results](examples/README.md)
+
+## Featured engineering result: keeping spacecraft telemetry intact
+
+**What went wrong:** The parser could mistake a network read boundary for a packet boundary, corrupting the inputs used to decode spacecraft measurements. A separate edge case found in automated review could make compressed data arriving through a pipe fail when the reader tried to seek.
+
+**How the fix was checked:** The AI-assisted work used synthetic packet fixtures to exercise short reads and compressed streams, with controls for ordinary files and cloud storage behavior. The public follow-up reports **520 tests passing per Python version** on Ubuntu across five versions. It also reports the benchmark misses on both the original and revised builds and the outcome of a fresh repeat.
+
+**Status:** Submitted for upstream review. The tests reported in the case study are not evidence of a merge, upstream CI approval, or flight use.
+
+[Read the case study and verification limits](case-studies/lasp-space-packet-parser.md) · [View LASP pull request #305](https://github.com/lasp/space_packet_parser/pull/305)
 
 ## Selected contributions
 
@@ -27,7 +41,7 @@ My independent research portfolio focuses on reliable engineering software: iden
 
 The listed pull requests were open and unmerged at their recorded verification dates. The proposed fixes have documented validation; the linked case studies contain the exact before-and-after results, test criteria and limitations. These results do not establish operational improvements or independent maintainer endorsements. See the live upstream PRs and [contribution record](CONTRIBUTIONS.md) for status, tested revisions and limitations.
 
-## Featured engineering result: multi-revolution orbital transfers
+## Additional technical example: multi-revolution orbital transfers
 
 ![LambertHub baseline passed 316 of 864 feasible cases; revised solver passed all 864](assets/lamberthub-verification.png)
 
